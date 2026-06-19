@@ -70,7 +70,7 @@ func main() {
 	}
 
 	// Use http.Server for graceful shutdown on SIGTERM/SIGINT.
-	srv := &http.Server{Addr: addr, Handler: instrument(mux)}
+	srv := &http.Server{Addr: addr, Handler: instrument(mux), ReadTimeout: 5 * time.Second}
 	go func() {
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			slog.Error("server stopped", "err", err)
